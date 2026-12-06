@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--sky1:#b9a4ff;--sky2:#ffc2e6;--sky3:#fff0d4;--ink:#5b3a73;--pink:#ff9ecb;--pink-d:#e070aa;--mint:#a0ecd0;--gold:#ffd65c;--paper:#fffaf0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font:400 1.05rem/1.7 "Nunito",system-ui,sans-serif;
+  background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 55%,var(--sky3) 100%) fixed;overflow-x:hidden}
+.cloud{position:fixed;left:-160px;width:120px;height:36px;background:#fff;border-radius:40px;opacity:.75;z-index:0;
+  animation:drift linear infinite;box-shadow:inset 0 -6px 0 #f1e6ff}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:56px;height:56px;left:16px;top:-26px}
+.cloud::after{width:42px;height:42px;left:60px;top:-18px}
+@keyframes drift{to{transform:translateX(calc(100vw + 320px))}}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+main{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 18px 64px}
+h1{font:400 clamp(1.3rem,5.5vw,2rem)/1.5 "Press Start 2P",monospace;text-align:center;margin:28px 0 8px;color:#fff;
+  text-shadow:3px 3px 0 var(--pink-d),6px 6px 0 var(--ink)}
+.sub{text-align:center;font-weight:700;margin:0 0 28px}
+.letter{background:var(--paper);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--pink-d);padding:28px clamp(18px,5vw,40px);position:relative}
+.letter::before{content:"";position:absolute;inset:6px;border:2px dashed var(--pink);pointer-events:none}
+.letter p{margin:0 0 1em;position:relative}
+.sign{text-align:right;font-weight:700}
+@media (prefers-reduced-motion:reduce){.cloud{animation:none;left:10%}}
+</style>
+</head>
+<body>
+<div class="cloud" style="top:8%;animation-duration:90s"></div>
+<div class="cloud" style="top:30%;animation-duration:140s;animation-delay:-60s;transform:scale(1.4)"></div>
+<div class="cloud" style="top:62%;animation-duration:110s;animation-delay:-30s"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<main>
+  <h1>Happy Birthday, Runi!</h1>
+  <p class="sub">You fixed the link. Of course you did.</p>
+
+  <article class="letter">
+    <p>Dear Runi,</p>
+    <p>Happy waala bada sa secret birthdayyyyyyyyyyyyyyy YAYAYAYAYAYAYAYAYAY. Hehehehehehe aur bata kaisa lag raha hai age+1 hoke 😂 I'm 200% sure this is illegal toh imma bring only half a cake😭 At this rate you'll finish your bucket list before I get my degree😭 I don't know who approved the budget for a secret 2nd birthday but I'm not complaining I'm not gonna patch this 😂 Hehehehe lets scam the calendar for an extra day.🥹 Once again Happy Birthday BESTIEEEEEEEEEEEEEEEEEEEEEE </p>
+    <p>Happy 2nd birthday to someone who lives somewhere between a terrible idea and my favorite memory, in a world that makes zero sense on paper yet somehow works every single time. Predictable… never. Bestie… forever.🤪♥️</p>
+    <p class="sign">With love,<br>Your Pyaara Bestieeeeee</p>
+  </article>
+
+</main>
+
+<script>
+(() => {
+  const cv = document.getElementById('confetti'), cx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const colors = ['#ff9ecb','#a0ecd0','#ffd65c','#b9a4ff','#ffffff','#e070aa'];
+  let parts = [], running = false;
+  function size(){ const r = devicePixelRatio || 1; cv.width = innerWidth*r; cv.height = innerHeight*r; cx.setTransform(r,0,0,r,0,0); }
+  addEventListener('resize', size); size();
+  function burst(x, y){
+    if (reduce) return;
+    for (let i = 0; i < 140; i++){
+      const a = Math.random()*Math.PI*2, s = 3 + Math.random()*9;
+      parts.push({x, y, vx:Math.cos(a)*s, vy:Math.sin(a)*s - 5, w:5+Math.random()*5, h:5+Math.random()*5,
+        c:colors[i % colors.length], life:140 + Math.random()*60});
+    }
+    if (!running){ running = true; requestAnimationFrame(tick); }
+  }
+  function tick(){
+    cx.clearRect(0, 0, innerWidth, innerHeight);
+    parts = parts.filter(p => p.life > 0 && p.y < innerHeight + 20);
+    for (const p of parts){
+      p.vy += .22; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.life--;
+      cx.fillStyle = p.c; cx.fillRect(Math.round(p.x), Math.round(p.y), p.w, p.h);
+    }
+    if (parts.length) requestAnimationFrame(tick); else running = false;
+  }
+  burst(innerWidth/2, innerHeight*.3);
+  setTimeout(() => { burst(innerWidth*.2, innerHeight*.4); burst(innerWidth*.8, innerHeight*.4); }, 450);
+
+})();
+</script>
+</body>
+</html>
